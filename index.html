@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoneLume - Crafted by hands</title>
+    <meta name="description" content="Elevating homes with timeless, curated, and artisanal decor.">
+    
+    <!-- SEO & Social -->
+    <meta property="og:title" content="StoneLume - Crafted by hands">
+    <meta property="og:description" content="Elevating homes with timeless, curated, and artisanal decor.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Fonts - NOTE: Change font families here if needed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    
+    <style>
+        /* ===== CSS VARIABLES - EASY CUSTOMIZATION ===== */
+        /* NOTE: Change these colors to match your brand */
+        :root {
+            --color-primary: #1F2937;
+            --color-secondary: #F9FAFB;
+            --color-accent: #B48B6E;
+            --color-accent-dark: #8B6F47;
+            --color-accent-light: #D4A574;
+            --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
+            --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Dark Mode Colors */
+        [data-theme="dark"] {
+            --color-primary: #F9FAFB;
+            --color-secondary: #1F2937;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #334155;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --border-color: #334155;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --bg-tertiary: #F3F4F6;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --border-color: #E5E7EB;
+        }
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
+        }
+        
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Playfair Display', serif; 
+            line-height: 1.2;
+        }
+
+        /* ===== SMOOTH SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark)); 
+            border-radius: 10px;
+            border: 2px solid var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dark); }
+
+        /* ===== CUSTOM CURSOR V3 ===== */
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            mix-blend-mode: difference;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.2s var(--ease-smooth);
+        }
+        
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            opacity: 0;
+            transition: all 0.6s var(--ease-smooth);
+        }
+        
+        body:hover .custom-cursor,
+        body:hover .cursor-follower {
+            opacity: 1;
+        }
+        
+        .cursor-hover { 
+            transform: scale(2.5); 
+            background: var(--color-accent);
+            mix-blend-mode: normal;
+        }
+        
+        .follower-hover { 
+            transform: scale(1.8);
+            border-width: 3px;
+            background: rgba(180, 139, 110, 0.1);
+        }
+
+        .cursor-click {
+            animation: cursorClick 0.5s var(--ease-bounce);
+        }
+
+        @keyframes cursorClick {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.5); }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .custom-cursor,
+            .cursor-follower {
+                display: none !important;
+            }
+        }
+
+        /* ===== PAGE LOADER V3 ===== */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .loader-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 0.3em;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .loader-progress {
+            width: 300px;
+            height: 4px;
+            background: var(--bg-tertiary);
+            margin-top: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(180, 139, 110, 0.2);
+        }
+        
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px var(--color-accent);
+        }
+
+        .loader-percent {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        /* ===== SCROLL PROGRESS V3 ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+            background-size: 200% 100%;
+            z-index: 99999;
+            box-shadow: 0 2px 10px var(--color-accent);
+            animation: shimmerProgress 3s linear infinite;
+        }
+
+        @keyframes shimmerProgress {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--bg-tertiary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-smooth);
+            border: 2px solid var(--border-color);
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            transition: all 0.4s var(--ease-smooth);
+            box-shadow: 0 2px 10px rgba(180, 139, 110, 0.5);
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle:hover {
+            box-shadow: 0 0 20px rgba(180, 139, 110, 0.3);
+        }
+
+        /* ===== HEADER V3 ===== */
+        #header {
+            transition: all 0.6s var(--ease-smooth);
+            backdrop-filter: blur(20px);
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] #header {
+            background: rgba(15, 23, 42, 0.95);
+        }
+        
+        #header.header-scrolled {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] #header.header-scrolled {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-text {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s var(--ease-smooth);
+        }
+        
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--color-accent);
+            transition: all 0.5s var(--ease-smooth);
+            transform: translateX(-50%);
+        }
+        
+        .logo-text:hover::after { width: 100%; }
+
+        .logo-text:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== NAVIGATION V3 ===== */
+        nav a {
+            position: relative;
+            transition: all 0.4s var(--ease-smooth);
+            color: var(--text-primary);
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transform: translateX(-50%);
+            transition: width 0.4s var(--ease-smooth);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(180, 139, 110, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s var(--ease-smooth);
+            z-index: -1;
+        }
+        
+        nav a:hover::before { width: 100%; }
+        nav a:hover::after { 
+            width: 120%; 
+            height: 120%; 
+            padding: 10px;
+        }
+        nav a:hover { color: var(--color-accent); }
+
+        /* ===== CART BADGE V2 ===== */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+            color: white;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(180, 139, 110, 0.5);
+        }
+
+        /* ===== BUTTONS V3 ===== */
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s var(--ease-smooth);
+            box-shadow: 0 10px 30px rgba(180, 139, 110, 0.3);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s var(--ease-smooth);
+        }
+        
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(180, 139, 110, 0.5);
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .cta-button .icon {
+            transition: transform 0.5s var(--ease-smooth);
+        }
+
+        .cta-button:hover .icon {
+            transform: translateX(5px);
+        }
+
+        .outline-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s var(--ease-smooth);
+            z-index: 1;
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+        }
+        
+        .outline-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--text-primary);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.5s var(--ease-smooth);
+            z-index: -1;
+        }
+        
+        .outline-button:hover::before { transform: scaleY(1); }
+        .outline-button:hover {
+            color: var(--bg-primary) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== HERO V3 ===== */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(180, 139, 110, 0.4));
+        }
+
+        [data-theme="dark"] .hero-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(180, 139, 110, 0.5));
+        }
+        
+        .hero-title {
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Animated gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ===== PRODUCT CARDS V3 ===== */
+        .product-card {
+            transition: all 0.6s var(--ease-smooth);
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0);
+            transition: box-shadow 0.6s var(--ease-smooth);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        
+        .product-card:hover::after {
+            box-shadow: 0 30px 80px rgba(180, 139, 110, 0.3);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--color-accent);
+        }
+        
+        .product-image-wrapper {
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-secondary);
+        }
+        
+        .product-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s var(--ease-smooth);
+            z-index: 1;
+        }
+        
+        .product-card:hover .product-image-wrapper::before {
+            transform: translateX(100%);
+        }
+        
+        .product-image {
+            transition: all 0.8s var(--ease-smooth);
+            will-change: transform;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.15) rotate(2deg);
+            filter: brightness(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(180, 139, 110, 0.4);
+        }
+        
+        .quick-view-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            opacity: 0;
+            transition: all 0.5s var(--ease-smooth);
+            background: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+            color: var(--color-primary);
+        }
+
+        [data-theme="dark"] .quick-view-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .product-card:hover .quick-view-btn {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .quick-view-btn:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: translateX(-50%) translateY(-5px);
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.4s var(--ease-smooth);
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        [data-theme="dark"] .wishlist-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .product-card:hover .wishlist-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .wishlist-btn:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .wishlist-btn.active {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star {
+            color: #e5e7eb;
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .star.filled {
+            color: #fbbf24;
+            animation: starPop 0.5s var(--ease-bounce);
+        }
+
+        @keyframes starPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* ===== PHILOSOPHY CARDS V3 ===== */
+        .philosophy-card {
+            transition: all 0.6s var(--ease-smooth);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .philosophy-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            opacity: 0;
+            transition: opacity 0.6s var(--ease-smooth);
+            z-index: -1;
+        }
+        
+        .philosophy-card:hover::before {
+            opacity: 1;
+        }
+        
+        .philosophy-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(180, 139, 110, 0.2);
+        }
+        
+        .philosophy-card i {
+            transition: all 0.6s var(--ease-smooth);
+        }
+        
+        .philosophy-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 10px 20px rgba(180, 139, 110, 0.4));
+        }
+
+        /* ===== FLOATING ANIMATION V2 ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* ===== MODAL V2 ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s var(--ease-smooth);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            max-width: 1000px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(50px);
+            transition: transform 0.5s var(--ease-smooth);
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-smooth);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* ===== TOAST NOTIFICATION V2 ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-primary);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(500px);
+            opacity: 0;
+            transition: all 0.5s var(--ease-smooth);
+            z-index: 99999;
+            border-left: 4px solid var(--color-accent);
+            border: 1px solid var(--border-color);
+        }
+        
+        .toast.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .toast.success { border-left-color: #10b981; }
+        .toast.error { border-left-color: #ef4444; }
+
+        /* ===== SEARCH MODAL V2 ===== */
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            backdrop-filter: blur(20px);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s var(--ease-smooth);
+        }
+        
+        .search-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .search-input {
+            font-size: 3rem;
+            border: none;
+            border-bottom: 3px solid var(--color-accent);
+            padding: 20px 0;
+            width: 100%;
+            background: transparent;
+            outline: none;
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        /* ===== REVIEW SECTION ===== */
+        .review-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.5s var(--ease-smooth);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(180, 139, 110, 0.2);
+            border-color: var(--color-accent);
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .review-form {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* ===== STATS SECTION V2 ===== */
+        .stat-card {
+            text-align: center;
+            padding: 40px;
+            transition: all 0.5s var(--ease-smooth);
+            background: var(--bg-primary);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(180, 139, 110, 0.2);
+        }
+
+        .counter {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== MARQUEE V2 ===== */
+        .marquee {
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent-dark));
+        }
+
+        [data-theme="dark"] .marquee {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--color-accent-dark));
+        }
+        
+        .marquee-content {
+            display: flex;
+            animation: marquee 40s linear infinite;
+            width: fit-content;
+        }
+        
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .marquee:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        /* ===== FORM V3 ===== */
+        input:not([type="checkbox"]):not([type="radio"]), 
+        textarea, 
+        select {
+            transition: all 0.4s var(--ease-smooth);
+            position: relative;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(180, 139, 110, 0.2);
+            border-color: var(--color-accent);
+        }
+
+        /* ===== PARALLAX V2 ===== */
+        .parallax-section {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .parallax-section {
+                background-attachment: scroll;
+            }
+        }
+
+        /* ===== SOCIAL ICONS V3 ===== */
+        .social-icon {
+            transition: all 0.4s var(--ease-smooth);
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--text-secondary);
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s var(--ease-smooth);
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(-10deg);
+            color: var(--color-accent);
+            background: rgba(180, 139, 110, 0.1);
+        }
+
+        /* ===== TESTIMONIALS V2 ===== */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.8s var(--ease-smooth);
+        }
+        
+        .testimonial-card {
+            min-width: 100%;
+            padding: 60px;
+            text-align: center;
+        }
+
+        /* ===== IMAGE REVEAL V2 ===== */
+        .reveal-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .reveal-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--color-accent);
+            transform: scaleX(1);
+            transform-origin: left;
+            transition: transform 1.2s var(--ease-smooth);
+        }
+        
+        .reveal-image.revealed::after {
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-accent);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+            transition: top 0.3s;
+            z-index: 999999;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 3px;
+        }
+
+        /* ===== LOADING STATES ===== */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== 3D TILT EFFECT V2 ===== */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s var(--ease-smooth);
+        }
+
+        /* ===== NEWSLETTER POPUP V2 ===== */
+        .newsletter-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--bg-primary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            transform: translateY(150px);
+            opacity: 0;
+            transition: all 0.6s var(--ease-smooth);
+            z-index: 99999;
+            border: 1px solid var(--border-color);
+        }
+        
+        .newsletter-popup.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s var(--ease-smooth);
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(180, 139, 110, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(180, 139, 110, 0.6);
+        }
+
+        .back-to-top svg {
+            color: white;
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== MOBILE OPTIMIZATIONS ===== */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem !important; }
+            .counter { font-size: 2.5rem; }
+            .search-input { font-size: 2rem; }
+            .newsletter-popup { 
+                left: 50%; 
+                transform: translateX(-50%) translateY(150px);
+                width: 90%;
+                max-width: none;
+            }
+            .newsletter-popup.active { 
+                transform: translateX(-50%) translateY(0); 
+            }
+            .toast {
+                right: 10px;
+                left: 10px;
+                transform: translateY(150px);
+            }
+            .toast.active {
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== PREMIUM ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== RIPPLE EFFECT ===== */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .ripple:active::after {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* ===== CUSTOM SELECTION ===== */
+        ::selection {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        ::-moz-selection {
+            background: var(--color-accent);
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased" data-theme="dark">
+    <!-- NOTE: Default theme is DARK. Change data-theme="light" to start with light mode -->
+    
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-logo">StoneLume</div>
+        <div class="loader-progress">
+            <div class="loader-bar"></div>
+        </div>
+        <div class="loader-percent">0%</div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="container mx-auto px-6 py-20">
+            <button class="modal-close" id="closeSearch" aria-label="Close search">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <input type="text" class="search-input" placeholder="Search products..." autofocus id="searchInput">
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <!-- NOTE: Product data is loaded dynamically from JavaScript -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content p-0">
+            <button class="modal-close" id="closeModal" aria-label="Close modal">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="grid md:grid-cols-2 gap-0">
+                <div class="p-12 bg-gray-50" style="background-color: var(--bg-secondary);">
+                    <img id="modalImage" src="" alt="Product" class="w-full h-auto rounded-xl">
+                </div>
+                <div class="p-12">
+                    <span class="text-sm font-semibold uppercase tracking-wider" style="color: var(--color-accent);">Premium Quality</span>
+                    <h3 id="modalTitle" class="text-4xl font-light mt-3 mb-4"></h3>
+                    <div class="star-rating mb-4" id="modalRating"></div>
+                    <p id="modalDesc" class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+                    <div class="mb-8">
+                        <span id="modalPrice" class="text-4xl font-bold" style="color:var(--color-accent);"></span>
+                    </div>
+                    <div class="flex gap-4 mb-8">
+                        <button class="cta-button ripple flex-1 px-8 py-4 text-lg font-semibold text-white rounded-full" style="background-color:var(--color-accent);">
+                            Add to Cart
+                        </button>
+                        <button class="outline-button ripple px-6 py-4 rounded-full">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="pt-8 border-t" style="border-color: var(--border-color);">
+                        <h4 class="font-semibold mb-3">Product Details</h4>
+                        <ul class="space-y-2" style="color: var(--text-secondary);">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                                Handcrafted with care
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                                Sustainable materials
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Popup -->
+    <!-- NOTE: Shows after 10 seconds, only once per session -->
+    <div class="newsletter-popup" id="newsletterPopup">
+        <button class="absolute top-4 right-4" id="closeNewsletter" aria-label="Close newsletter">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <h3 class="text-2xl font-light mb-2">Get Updates For New Products</h3>
+        <p class="mb-6" style="color: var(--text-secondary);">Subscribe to our newsletter and be eligible for exclusive offers.</p>
+        <form id="newsletterForm">
+            <input type="email" placeholder="Your email" class="w-full p-4 rounded-lg mb-4" required>
+            <button type="submit" class="w-full cta-button ripple px-6 py-3 text-white rounded-lg font-semibold" style="background-color:var(--color-accent);">
+                Subscribe Now
+            </button>
+        </form>
+    </div>
+
+    <!-- Header -->
+    <!-- NOTE: Navigation links - update href to your actual pages -->
+    <header id="header" class="sticky top-0 z-50">
+        <div class="max-w-8xl mx-auto px-6 lg:px-12 py-5 flex justify-between items-center">
+            <a href="#hero" class="logo-text text-2xl font-extrabold tracking-widest uppercase">StoneLume</a>
+            
+            <nav class="hidden md:flex space-x-10 text-sm font-medium tracking-wide uppercase">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#products">Shop</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-6">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode"></button>
+                
+                <button aria-label="Search" class="social-icon" id="searchBtn">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <a href="#" aria-label="Wishlist" class="social-icon relative">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span class="cart-badge" id="wishlistCount">0</span>
+                </a>
+                <a href="#" aria-label="Cart" class="social-icon relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+                
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-full transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full py-4 shadow-xl" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+            <nav class="flex flex-col items-center space-y-4 text-lg font-medium">
+                <a href="#hero" class="w-full text-center py-2">Home</a>
+                <a href="#about" class="w-full text-center py-2">About</a>
+                <a href="#philosophy" class="w-full text-center py-2">Philosophy</a>
+                <a href="#products" class="w-full text-center py-2">Shop</a>
+                <a href="#reviews" class="w-full text-center py-2">Reviews</a>
+                <a href="#contact" class="w-full text-center py-2">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <!-- NOTE: Change background image by updating the src below -->
+        <section id="hero" class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2670&auto=format&fit=crop" 
+                     alt="Elegant home interior" 
+                     class="w-full h-full object-cover"
+                     id="heroImage">
+                <div class="hero-overlay absolute inset-0"></div>
+            </div>
+            
+            <div id="hero-text" class="relative z-10 text-center max-w-5xl mx-auto px-6">
+                <p class="text-xl font-medium tracking-[.3em] uppercase mb-6 text-gray-200 opacity-0" id="heroSubtitle">StoneLume</p>
+                <h1 class="hero-title text-6xl md:text-8xl font-light leading-tight mb-10">
+                    <span class="split-text">Elevating Homes with</span><br>
+                    <span class="split-text gradient-text">Timeless Décor</span>
+                </h1>
+                <!-- NOTE: Update button link to your shop page -->
+                <a href="#products" class="cta-button ripple inline-flex items-center px-12 py-5 text-lg font-semibold tracking-wider text-white rounded-full opacity-0" style="background-color:var(--color-accent);" id="heroCTA">
+                    Explore The Collection
+                    <i data-lucide="arrow-right" class="icon w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Marquee Section -->
+        <!-- NOTE: Update promotional messages here -->
+        <section class="py-8 marquee">
+            <div class="marquee-content">
+                <span class="text-white text-2xl font-light mx-12">★ Handcrafted Excellence</span>
+                <span class="text-white text-2xl font-light mx-12">★ Sustainable Materials</span>
+                <span class="text-white text-2xl font-light mx-12">★ Handcrafted Excellence</span>
+                <span class="text-white text-2xl font-light mx-12">★ Sustainable Materials</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <!-- NOTE: Update text and image URL below -->
+        <section id="about" class="py-32 md:py-48">
+            <div class="max-w-8xl mx-auto px-6 lg:px-12">
+                <div class="grid md:grid-cols-2 gap-20 items-center">
+                    <div class="about-text">
+                        <span class="text-base font-semibold uppercase tracking-[.2em] mb-4 block" style="color:var(--color-accent);">Our Heritage</span>
+                        <h2 class="text-5xl font-light leading-snug mb-8">
+                            Rooted in <span class="font-normal italic">Artistry</span> and Lasting Quality
+                        </h2>
+                        <p class="mb-8 text-xl leading-relaxed" style="color: var(--text-secondary);">
+                            We don't just sell objects; we curate pieces designed to define a space and endure through trends. Our mission is to connect you with handcrafted, ethically sourced items that blend natural beauty with functional, modern design.
+                        </p>
+                        <a href="#philosophy" class="text-lg font-medium inline-flex items-center gap-2 group" style="color:var(--color-accent);">
+                            View Our Full Design Ethos 
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="reveal-image overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1620714223011-2f8f5348256d?q=80&w=2574&auto=format&fit=crop" 
+                             alt="Artisanal ceramic" 
+                             class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <!-- NOTE: Update philosophy cards text below -->
+        <section id="philosophy" class="py-24 md:py-32" style="background-color: var(--bg-secondary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                <span class="text-base font-semibold uppercase tracking-[.2em] mb-3 block" style="color:var(--color-accent);">The Elegance Difference</span>
+                <h2 class="text-5xl font-light leading-tight mb-16">
+                    Our Core Design Philosophy
+                </h2>
+ 
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="p-10 philosophy-card rounded-2xl">
+                        <i data-lucide="hammer" class="w-14 h-14 mx-auto mb-6 float-anim" style="color:var(--color-accent);"></i>
+                        <h3 class="text-2xl font-medium mb-4">Handcrafted Integrity</h3>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">
+                            We partner with master artisans worldwide, ensuring every material is responsibly sourced and every product passes rigorous quality standards.
+                        </p>
+                    </div>
+                    
+                    <div class="p-10 philosophy-card rounded-2xl">
+                        <i data-lucide="palette" class="w-14 h-14 mx-auto mb-6 float-anim" style="color:var(--color-accent); animation-delay: 0.5s;"></i>
+                        <h3 class="text-2xl font-medium mb-4">Minimalist Palette</h3>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">
+                            Our designs favor neutral, earth-toned palettes, allowing each piece to integrate seamlessly into any modern interior.
+                        </p>
+                    </div>
+                    
+                    <div class="p-10 philosophy-card rounded-2xl">
+                        <i data-lucide="leaf" class="w-14 h-14 mx-auto mb-6 float-anim" style="color:var(--color-accent); animation-delay: 1s;"></i>
+                        <h3 class="text-2xl font-medium mb-4">Sustainable Future</h3>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">
+                            A commitment to low-impact, sustainable production methods woven into the fabric of our business model.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <!-- NOTE: Update product images, names, prices, and descriptions in the productData object in JavaScript -->
+        <section id="products" class="py-32 md:py-48">
+            <div class="max-w-8xl mx-auto px-6 lg:px-12 text-center">
+                <span class="text-base font-semibold uppercase tracking-[.2em] mb-3 block" style="color:var(--color-accent);">Shop The Collection</span>
+                <h2 class="text-5xl font-light leading-tight mb-20">
+                    Curated Selections, Effortless Style
+                </h2>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 xl:gap-12" id="productsGrid">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+ 
+                <div class="mt-20">
+                    <a href="#" class="outline-button ripple inline-block px-10 py-4 text-lg font-medium rounded-full">
+                        Browse All Items
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Parallax Featured Section -->
+        <!-- NOTE: Change background image URL below -->
+        <section id="featured" class="parallax-section h-[70vh] flex items-center justify-center relative text-white" 
+                 style="background-image: url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=2670&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-stone-900/60"></div>
+            <div class="relative z-10 text-center max-w-4xl mx-auto px-6 parallax-content">
+                <span class="text-base font-semibold uppercase tracking-[.2em] mb-4 block text-gray-200">New Arrivals</span>
+                <h2 class="text-5xl md:text-6xl font-normal leading-snug mb-8">
+                    <span class="font-light italic gradient-text">Shop The Grid:</span> Minimalist Wall Art
+                </h2>
+                <p class="text-xl mb-10 font-light max-w-2xl mx-auto">
+                    A limited-edition series of abstract geometry prints, framed in solid brass.
+                </p>
+                <a href="#products" class="cta-button ripple inline-block px-10 py-4 font-semibold text-lg text-white rounded-full" style="background-color:var(--color-accent);">
+                    Explore The Prints
+                </a>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <!-- NOTE: Reviews are stored in localStorage and displayed dynamically -->
+        <section id="reviews" class="py-32" style="background-color: var(--bg-secondary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <span class="text-base font-semibold uppercase tracking-[.2em] mb-3 block" style="color:var(--color-accent);">Customer Love</span>
+                    <h2 class="text-5xl font-light leading-tight mb-4">What Our Clients Say</h2>
+                    <p class="text-xl" style="color: var(--text-secondary);">Real reviews from real customers</p>
+                </div>
+
+                <!-- Review Form -->
+                <div class="review-form max-w-2xl mx-auto mb-16">
+                    <h3 class="text-2xl font-light mb-6">Leave a Review</h3>
+                    <form id="reviewForm">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" id="reviewName" placeholder="Your Name" required class="p-4 rounded-lg">
+                            <input type="email" id="reviewEmail" placeholder="Your Email" required class="p-4 rounded-lg">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block mb-2 font-medium">Rating</label>
+                            <div class="flex gap-2" id="ratingInput">
+                                <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="1">★</button>
+                                <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="2">★</button>
+                                <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="3">★</button>
+                                <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="4">★</button>
+                                <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="5">★</button>
+                            </div>
+                            <input type="hidden" id="reviewRating" required>
+                        </div>
+                        <textarea id="reviewMessage" rows="4" placeholder="Your Review" required class="w-full p-4 rounded-lg mb-4"></textarea>
+                        <button type="submit" class="cta-button ripple w-full px-8 py-4 text-lg font-semibold text-white rounded-lg" style="background-color:var(--color-accent);">
+                            Submit Review
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Reviews Display -->
+                <div id="reviewsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Reviews will be populated by JavaScript -->
+                    <div class="col-span-full text-center py-20" id="noReviews">
+                        <i data-lucide="message-circle" class="w-20 h-20 mx-auto mb-4" style="color: var(--color-accent); opacity: 0.3;"></i>
+                        <p class="text-xl" style="color: var(--text-secondary);">No reviews yet. Be the first to review!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <!-- NOTE: Update form action to your backend endpoint -->
+        <section id="contact" class="py-32 md:py-48">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+                <span class="text-base font-semibold uppercase tracking-[.2em] mb-3 block" style="color:var(--color-accent);">Partnerships & Press</span>
+                <h2 class="text-5xl font-light leading-tight mb-16">
+                    Start a Conversation
+                </h2>
+
+                <form id="contact-form" class="space-y-8 max-w-xl mx-auto">
+                    <div>
+                        <input type="text" id="name" name="name" placeholder="Your Full Name" required
+                            class="w-full p-5 rounded-lg focus:ring-0 focus:outline-none transition duration-200">
+                    </div>
+                    <div>
+                        <input type="email" id="email" name="email" placeholder="Email for Reply" required
+                            class="w-full p-5 rounded-lg focus:ring-0 focus:outline-none transition duration-200">
+                    </div>
+                    <div>
+                        <textarea id="message" name="message" rows="6" placeholder="Your Message or Inquiry" required
+                            class="w-full p-5 rounded-lg focus:ring-0 focus:outline-none transition duration-200"></textarea>
+                    </div>
+                    <button type="submit" 
+                            class="ripple w-full px-12 py-5 text-xl font-semibold tracking-wider text-white rounded-full shadow-lg transition-all duration-300" 
+                            style="background-color:var(--color-accent);">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <!-- NOTE: Update social media links and footer content -->
+    <footer class="py-20" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <div class="max-w-8xl mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-5 gap-10">
+            <div class="col-span-2 md:col-span-2">
+                <a href="#hero" class="text-3xl font-extrabold tracking-widest uppercase mb-6 block" style="color: var(--color-accent);">StoneLume</a>
+                <p class="text-sm max-w-xs mb-6" style="color: var(--text-secondary);">
+                    Curators of timeless home décor, blending sustainable materials with minimalist, enduring design.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="social-icon transition">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-5 uppercase tracking-wider">Shop</h3>
+                <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+                    <li><a href="#products" class="hover:text-accent transition">Rugs & Mats</a></li>
+                    <li><a href="#products" class="hover:text-accent transition">Lighting</a></li>
+                    <li><a href="#products" class="hover:text-accent transition">Vases & Ceramics</a></li>
+                    <li><a href="#products" class="hover:text-accent transition">Wall Art</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-5 uppercase tracking-wider">Resources</h3>
+                <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+                    <li><a href="#about" class="hover:text-accent transition">Our Story</a></li>
+                    <li><a href="#" class="hover:text-accent transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-5 uppercase tracking-wider">Stay Updated</h3>
+                <form id="footerNewsletter">
+                    <div class="flex">
+                        <input type="email" placeholder="Email Address" class="p-4 rounded-l-lg focus:outline-none w-full" required style="background-color: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color);">
+                        <button type="submit" class="p-4 rounded-r-lg transition flex items-center justify-center" style="background-color:var(--color-accent);">
+                            <i data-lucide="send" class="w-5 h-5 text-white"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="max-w-8xl mx-auto px-6 lg:px-12 mt-16 pt-8 text-center text-xs" style="border-top: 1px solid var(--border-color); color: var(--text-secondary);">
+            &copy; 2025 StoneLume All Rights Reserved. | Privacy Policy | Terms of Service
+        </div>
+    </footer>
+
+    <script>
+        // ===== GSAP SETUP =====
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        // ===== INITIALIZE LUCIDE ICONS =====
+        lucide.createIcons();
+
+        // ===== PRODUCT DATA =====
+        // NOTE: Update this array to change products, prices, images, etc.
+        const productData = {
+            1: {
+                title: 'Acupressure Marble Carpets ',
+                desc: 'Hand-woven from sustainably sourced natural jute, this artisanal rug brings warmth and texture to any modern space. Each piece is unique, crafted by skilled artisans using traditional techniques passed down through generations.',
+                price: '$450',
+                image: 'https://images.unsplash.com/photo-1598885152252-23dd9c0b3664?q=80&w=2574&auto=format&fit=crop',
+                badge: 'Bestseller',
+                rating: 5
+            },
+            2: {
+                title: 'Sculptural Luna Lamp',
+                desc: 'A minimalist ceramic table lamp that doubles as a sculptural art piece. The matte finish and organic curves create a soft, ambient glow perfect for intimate spaces. Handcrafted by master ceramicists.',
+                price: '$285',
+                image: 'https://images.unsplash.com/photo-1600863001438-e448896105a3?q=80&w=2574&auto=format&fit=crop',
+                badge: 'New',
+                rating: 5
+            },
+            3: {
+                title: 'Aura Minimalist Vase',
+                desc: 'Carved from natural stone with a smooth matte finish, this vase embodies timeless elegance. The simple silhouette makes it versatile for any floral arrangement or as a standalone sculptural piece.',
+                price: '$110',
+                image: 'https://images.unsplash.com/photo-1588691651532-624647c21c70?q=80&w=2574&auto=format&fit=crop',
+                badge: 'Featured',
+                rating: 4
+            },
+            4: {
+                title: 'Chalk Linen Throw',
+                desc: 'Woven from premium Belgian linen, this lightweight throw adds a layer of sophisticated comfort. The natural fibers become softer with each wash, aging beautifully over time while maintaining their elegant drape.',
+                price: '$79',
+                image: 'https://images.unsplash.com/photo-1616627448375-c69abbc6c49e?q=80&w=2574&auto=format&fit=crop',
+                badge: 'Popular',
+                rating: 5
+            }
+        };
+
+        // ===== PAGE LOADER V3 =====
+        let loaderProgress = 0;
+        const loaderBar = document.querySelector('.loader-bar');
+        const loaderPercent = document.querySelector('.loader-percent');
+        const pageLoader = document.querySelector('.page-loader');
+
+        const loaderInterval = setInterval(() => {
+            loaderProgress += Math.random() * 30;
+            if (loaderProgress >= 100) {
+                loaderProgress = 100;
+                clearInterval(loaderInterval);
+                setTimeout(() => {
+                    gsap.to(pageLoader, {
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: 'power2.inOut',
+                        onComplete: () => {
+                            pageLoader.style.display = 'none';
+                            initAnimations();
+                        }
+                    });
+                }, 500);
+            }
+            loaderBar.style.width = loaderProgress + '%';
+            loaderPercent.textContent = Math.floor(loaderProgress) + '%';
+        }, 100);
+
+        // ===== THEME TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Load saved theme or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Animate theme toggle
+            gsap.fromTo(document.body, 
+                { opacity: 0.95 },
+                { opacity: 1, duration: 0.3 }
+            );
+        });
+
+        // ===== CUSTOM CURSOR V3 =====
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            gsap.to(cursor, {
+                x: mouseX,
+                y: mouseY,
+                duration: 0.1
+            });
+        });
+
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            gsap.set(follower, {
+                x: followerX,
+                y: followerY
+            });
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        // Cursor click effect
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('cursor-click');
+            setTimeout(() => cursor.classList.remove('cursor-click'), 500);
+        });
+
+        // Cursor hover effects
+        const interactiveElements = document.querySelectorAll('a, button, .product-card, input, textarea');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-hover');
+                follower.classList.add('follower-hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-hover');
+                follower.classList.remove('follower-hover');
+            });
+        });
+
+        // ===== SCROLL PROGRESS BAR V3 =====
+        gsap.to('.scroll-progress', {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.3
+            }
+        });
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        ScrollTrigger.create({
+            start: 'top -50',
+            onUpdate: (self) => {
+                const currentScroll = self.scroll();
+                
+                if (currentScroll > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+
+                // Hide header on scroll down, show on scroll up
+                if (currentScroll > lastScroll && currentScroll > 500) {
+                    gsap.to(header, { y: -100, duration: 0.3 });
+                } else {
+                    gsap.to(header, { y: 0, duration: 0.3 });
+                }
+
+                lastScroll = currentScroll;
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                gsap.fromTo(mobileMenu, 
+                    { opacity: 0, y: -20 },
+                    { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+                );
+            } else {
+                gsap.to(mobileMenu, {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.3,
+                    onComplete: () => mobileMenu.classList.add('hidden')
+                });
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                gsap.to(mobileMenu, {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.3,
+                    onComplete: () => mobileMenu.classList.add('hidden')
+                });
+            });
+        });
+
+        // ===== HERO ANIMATIONS =====
+        function initAnimations() {
+            // Hero subtitle
+            gsap.to('#heroSubtitle', {
+                opacity: 1,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power2.out'
+            });
+
+            // Hero title - character by character
+            const titleLines = document.querySelectorAll('.split-text');
+            titleLines.forEach((line, index) => {
+                const chars = line.textContent.split('');
+                line.textContent = '';
+                chars.forEach(char => {
+                    const span = document.createElement('span');
+                    span.style.display = 'inline-block';
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    line.appendChild(span);
+                });
+
+                gsap.from(line.querySelectorAll('span'), {
+                    opacity: 0,
+                    y: 50,
+                    rotateX: -90,
+                    stagger: 0.02,
+                    duration: 1,
+                    delay: 0.5 + (index * 0.2),
+                    ease: 'back.out(1.7)'
+                });
+            });
+
+            // Hero CTA
+            gsap.to('#heroCTA', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 1.5,
+                ease: 'power2.out'
+            });
+
+            // Hero parallax
+            gsap.to('#heroImage', {
+                y: '30%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        }
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to(counter, {
+                        innerHTML: target,
+                        duration: 2.5,
+                        snap: { innerHTML: 1 },
+                        ease: 'power1.out',
+                        onUpdate: function() {
+                            counter.innerHTML = Math.ceil(counter.innerHTML).toLocaleString();
+                        }
+                    });
+                },
+                once: true
+            });
+        });
+
+        // ===== IMAGE REVEAL ANIMATION =====
+        const revealImages = document.querySelectorAll('.reveal-image');
+        revealImages.forEach(img => {
+            ScrollTrigger.create({
+                trigger: img,
+                start: 'top 80%',
+                onEnter: () => {
+                    setTimeout(() => {
+                        img.classList.add('revealed');
+                    }, 200);
+                },
+                once: true
+            });
+        });
+
+        // ===== SECTION ANIMATIONS =====
+        gsap.utils.toArray('.about-text, .philosophy-card, .stat-card').forEach((element, index) => {
+            gsap.from(element, {
+                opacity: 0,
+                y: 80,
+                duration: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 85%',
+                    once: true
+                }
+            });
+        });
+
+        // ===== PARALLAX CONTENT =====
+        gsap.to('.parallax-content', {
+            y: 150,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#featured',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            
+            Object.entries(productData).forEach(([id, product]) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card rounded-2xl overflow-hidden tilt-card';
+                productCard.setAttribute('data-product', id);
+                
+                // Create star rating
+                let starsHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    starsHTML += `<i data-lucide="star" class="w-4 h-4 ${i < product.rating ? 'star filled' : 'star'}"></i>`;
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image-wrapper relative aspect-square">
+                        <div class="product-badge">${product.badge}</div>
+                        <button class="wishlist-btn" aria-label="Add to wishlist">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                        <img src="${product.image}" 
+                             alt="${product.title}" 
+                             class="product-image w-full h-full object-cover">
+                        <button class="quick-view-btn" data-product="${id}">Quick View</button>
+                    </div>
+                    <div class="p-6 text-left">
+                        <h3 class="text-xl font-medium mb-2">${product.title}</h3>
+                        <div class="star-rating mb-3">${starsHTML}</div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold" style="color:var(--color-accent);">${product.price}</span>
+                            <button class="add-to-cart text-sm font-medium px-4 py-2 rounded-full transition" style="border: 1px solid var(--border-color);" data-product="${product.title}">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Re-initialize icons
+            lucide.createIcons();
+            
+            // Add event listeners
+            initProductEvents();
+        }
+
+        // ===== PRODUCT EVENTS =====
+        function initProductEvents() {
+            // Product card 3D tilt
+            const productCards = document.querySelectorAll('.tilt-card');
+            productCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    
+                    gsap.to(card, {
+                        rotateX: rotateX,
+                        rotateY: rotateY,
+                        duration: 0.5,
+                        ease: 'power2.out',
+                        transformPerspective: 1000
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        rotateX: 0,
+                        rotateY: 0,
+                        duration: 0.5,
+                        ease: 'power2.out'
+                    });
+                });
+            });
+
+            // Products stagger animation
+            gsap.from('.product-card', {
+                opacity: 0,
+                y: 80,
+                stagger: 0.15,
+                duration: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '#productsGrid',
+                    start: 'top 80%',
+                    once: true
+                }
+            });
+
+            // Quick view buttons
+            const quickViewBtns = document.querySelectorAll('.quick-view-btn');
+            quickViewBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productId = btn.getAttribute('data-product');
+                    openQuickView(productId);
+                });
+            });
+
+            // Add to cart buttons
+            const addToCartBtns = document.querySelectorAll('.add-to-cart');
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    addToCart(btn.getAttribute('data-product'));
+                });
+            });
+
+            // Wishlist buttons
+            const wishlistBtns = document.querySelectorAll('.wishlist-btn');
+            wishlistBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleWishlist(btn);
+                });
+            });
+        }
+
+        // ===== QUICK VIEW MODAL =====
+        const quickViewModal = document.getElementById('quickViewModal');
+        const closeModal = document.getElementById('closeModal');
+
+        function openQuickView(productId) {
+            const product = productData[productId];
+            
+            document.getElementById('modalTitle').textContent = product.title;
+            document.getElementById('modalDesc').textContent = product.desc;
+            document.getElementById('modalPrice').textContent = product.price;
+            document.getElementById('modalImage').src = product.image;
+            
+            // Create star rating
+            const modalRating = document.getElementById('modalRating');
+            modalRating.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('i');
+                star.setAttribute('data-lucide', 'star');
+                star.className = `w-5 h-5 ${i < product.rating ? 'star filled' : 'star'}`;
+                modalRating.appendChild(star);
+            }
+            
+            lucide.createIcons();
+            
+            quickViewModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        closeModal.addEventListener('click', () => {
+            quickViewModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        quickViewModal.addEventListener('click', (e) => {
+            if (e.target === quickViewModal) {
+                quickViewModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ===== SEARCH MODAL =====
+        const searchModal = document.getElementById('searchModal');
+        const searchBtn = document.getElementById('searchBtn');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+
+        searchBtn.addEventListener('click', () => {
+            searchModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => searchInput.focus(), 300);
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) {
+                searchModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const searchResults = document.getElementById('searchResults');
+            
+            if (query.length > 0) {
+                const results = Object.entries(productData).filter(([id, product]) => 
+                    product.title.toLowerCase().includes(query)
+                );
+                
+                if (results.length > 0) {
+                    searchResults.innerHTML = results.map(([id, product]) => `
+                        <div class="product-card rounded-xl overflow-hidden cursor-pointer" onclick="openQuickView(${id})">
+                            <img src="${product.image}" alt="${product.title}" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-medium mb-2">${product.title}</h4>
+                                <span style="color:var(--color-accent); font-weight: bold;">${product.price}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    searchResults.innerHTML = '<p class="text-center col-span-4" style="color: var(--text-secondary);">No products found</p>';
+                }
+            } else {
+                searchResults.innerHTML = '';
+            }
+        });
+
+        // ===== CART FUNCTIONALITY =====
+        let cartCount = 0;
+        let wishlistCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            // Animate cart badge
+            gsap.fromTo('#cartCount', 
+                { scale: 1.5 },
+                { scale: 1, duration: 0.5, ease: 'back.out(2)' }
+            );
+            
+            showToast(`${productName} added to cart!`, 'success');
+        }
+
+        function toggleWishlist(btn) {
+            const isActive = btn.classList.toggle('active');
+            
+            const icon = btn.querySelector('i');
+            if (isActive) {
+                wishlistCount++;
+                icon.style.fill = 'currentColor';
+                showToast('Added to wishlist!', 'success');
+            } else {
+                wishlistCount--;
+                icon.style.fill = 'none';
+                showToast('Removed from wishlist');
+            }
+            
+            document.getElementById('wishlistCount').textContent = wishlistCount;
+            
+            // Animate wishlist badge
+            gsap.fromTo('#wishlistCount', 
+                { scale: 1.5 },
+                { scale: 1, duration: 0.5, ease: 'back.out(2)' }
+            );
+        }
+
+        // ===== TOAST NOTIFICATION =====
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        function showToast(message, type = '') {
+            toastMessage.textContent = message;
+            toast.className = 'toast active';
+            
+            if (type) {
+                toast.classList.add(type);
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('active', 'success', 'error');
+            }, 3000);
+        }
+
+        // ===== REVIEWS SYSTEM =====
+        const reviewForm = document.getElementById('reviewForm');
+        const reviewsContainer = document.getElementById('reviewsContainer');
+        const noReviews = document.getElementById('noReviews');
+        const starBtns = document.querySelectorAll('.star-btn');
+        const reviewRatingInput = document.getElementById('reviewRating');
+        let selectedRating = 0;
+
+        // Star rating input
+        starBtns.forEach((btn, index) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                selectedRating = parseInt(btn.getAttribute('data-rating'));
+                reviewRatingInput.value = selectedRating;
+                
+                starBtns.forEach((star, i) => {
+                    if (i < selectedRating) {
+                        star.classList.add('text-yellow-400');
+                        star.classList.remove('text-gray-300');
+                    } else {
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+
+        // Load reviews from localStorage
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            
+            if (reviews.length === 0) {
+                noReviews.style.display = 'block';
+                return;
+            }
+            
+            noReviews.style.display = 'none';
+            
+            reviewsContainer.innerHTML = reviews.map(review => {
+                let starsHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    starsHTML += `<i data-lucide="star" class="w-4 h-4 ${i < review.rating ? 'star filled' : 'star'}"></i>`;
+                }
+                
+                return `
+                    <div class="review-card">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="review-avatar">${review.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <h4 class="font-semibold">${review.name}</h4>
+                                <div class="star-rating">${starsHTML}</div>
+                            </div>
+                        </div>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">${review.message}</p>
+                        <p class="text-sm mt-3" style="color: var(--text-secondary); opacity: 0.7;">${review.date}</p>
+                    </div>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+            
+            // Animate review cards
+            gsap.from('.review-card', {
+                opacity: 0,
+                y: 30,
+                stagger: 0.1,
+                duration: 0.6,
+                ease: 'power2.out'
+            });
+        }
+
+        // Submit review
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!reviewRatingInput.value) {
+                showToast('Please select a rating', 'error');
+                return;
+            }
+            
+            const review = {
+                name: document.getElementById('reviewName').value,
+                email: document.getElementById('reviewEmail').value,
+                rating: parseInt(reviewRatingInput.value),
+                message: document.getElementById('reviewMessage').value,
+                date: new Date().toLocaleDateString()
+            };
+            
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            reviews.unshift(review);
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            
+            showToast('Thank you for your review!', 'success');
+            reviewForm.reset();
+            selectedRating = 0;
+            reviewRatingInput.value = '';
+            
+            starBtns.forEach(star => {
+                star.classList.remove('text-yellow-400');
+                star.classList.add('text-gray-300');
+            });
+            
+            loadReviews();
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            showToast("Thank you! We'll respond within 48 hours.", 'success');
+            
+            contactForm.reset();
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        });
+
+        // ===== NEWSLETTER =====
+        const newsletterPopup = document.getElementById('newsletterPopup');
+        const closeNewsletter = document.getElementById('closeNewsletter');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const footerNewsletter = document.getElementById('footerNewsletter');
+
+        // Show newsletter popup after 10 seconds
+        setTimeout(() => {
+            if (!sessionStorage.getItem('newsletterShown')) {
+                newsletterPopup.classList.add('active');
+                sessionStorage.setItem('newsletterShown', 'true');
+            }
+        }, 10000);
+
+        closeNewsletter.addEventListener('click', () => {
+            newsletterPopup.classList.remove('active');
+        });
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            newsletterPopup.classList.remove('active');
+            showToast('Successfully subscribed! Check your email for the discount code.', 'success');
+            newsletterForm.reset();
+        });
+
+        footerNewsletter.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Successfully subscribed!', 'success');
+            footerNewsletter.reset();
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+
+        ScrollTrigger.create({
+            start: 'top -300',
+            onUpdate: (self) => {
+                if (self.scroll() > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            gsap.to(window, {
+                scrollTo: { y: 0 },
+                duration: 1.5,
+                ease: 'power2.inOut'
+            });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, {
+                        scrollTo: {
+                            y: target,
+                            offsetY: 80
+                        },
+                        duration: 1.2,
+                        ease: 'power2.inOut'
+                    });
+                }
+            });
+        });
+
+        // ===== KEYBOARD NAVIGATION =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                searchModal.classList.remove('active');
+                quickViewModal.classList.remove('active');
+                newsletterPopup.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ===== PERFORMANCE: DEBOUNCE RESIZE =====
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 250);
+        });
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            loadReviews();
+        });
+
+        // ===== CONSOLE EASTER EGG =====
+        console.log('%c🎨 StoneLume Decor', 'color: #B48B6E; font-size: 28px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);');
+        console.log('%c✨ Ultra-Premium Website v2.0', 'color: #666; font-size: 14px; font-style: italic;');
+        console.log('%c💎 Handcrafted with GSAP, Love & Coffee', 'color: #999; font-size: 12px;');
+    </script>
+</body>
+</html>
